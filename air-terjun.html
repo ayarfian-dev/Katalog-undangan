@@ -70,6 +70,105 @@ a.btn{display:inline-block}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 var ASLI=document.documentElement.outerHTML,EDIT=new URLSearchParams(location.search).has('edit');
+var LAGU = [
+  { id: 'lagu1', nama: 'Perfect', src: 'https://ayarfian-dev.github.io/musik/Perfect-EdSheeran.mp3' },
+  { id: 'lagu2', nama: 'Say You Won\'t Let Go', src: 'https://files.catbox.moe/e98stz.mp3' },
+  { id: 'lagu3', nama: 'A Thousand Years', src: 'https://files.catbox.moe/iy8uep.mp3' },
+  { id: 'lagu4', nama: 'All Of Me', src: 'https://files.catbox.moe/pc9dhq.mp3' },
+  { id: 'lagu5', nama: 'Until I Found You', src: 'https://files.catbox.moe/uwrt9k.mp3' },
+  { id: 'lagu6', nama: 'Hingga Tua Bersama', src: 'https://files.catbox.moe/kuh0ks.mp3' },
+  { id: 'lagu7', nama: 'Mesin Waktu', src: 'https://files.catbox.moe/pkqjzt.mp3' },
+  { id: 'lagu8', nama: 'Jodoh Pasti Bertemu', src: 'https://files.catbox.moe/8r8c6l.mp3' },
+  { id: 'lagu9', nama: 'Teman Hidup', src: 'https://files.catbox.moe/hw0acv.mp3' },
+  { id: 'lagu10', nama: 'Dia', src: 'https://files.catbox.moe/gphmhw.mp3' },
+  { id: 'lagu11', nama: 'Amin Paling Serius', src: 'https://files.catbox.moe/a2pke4.mp3' },
+  { id: 'lagu12', nama: 'For The Rest Of My Life', src: 'https://files.catbox.moe/883k9z.mp3' },
+  { id: 'lagu13', nama: 'Ya Maulana', src: 'https://files.catbox.moe/7mssn2.mp3' },
+  { id: 'lagu14', nama: 'Barokallah', src: 'https://files.catbox.moe/y9h5xs.mp3' },
+  { id: 'lagu15', nama: 'Ya Habibal Qolbi', src: 'https://files.catbox.moe/oawajk.mp3' },
+  { id: 'lagu16', nama: 'Mawlaya', src: 'https://files.catbox.moe/5578g0.mp3' },
+  { id: 'lagu17', nama: 'Dayasmara-Wisnujaya', src: 'https://ayarfian-dev.github.io/musik/DAYASMARA-WISNUJAYA.mp3' },
+  { id: 'lagu18', nama: 'Denny - Sinarengan', src: 'https://ayarfian-dev.github.io/musik/DENNY-SINARENGAN.mp3' },
+  { id: 'lagu19', nama: 'Pujaningsih', src: 'https://ayarfian-dev.github.io/musik/PUJANINGSIH.mp3' },
+  { id: 'lagu20', nama: 'Roman Picisan', src: 'https://ayarfian-dev.github.io/musik/Roman%20Picisan.mp3' },
+  { id: 'lagu21', nama: 'Sekar Arum - Damar Panggalih', src: 'https://ayarfian-dev.github.io/musik/SEKAR%20ARUM%20-%20DAMAR%20PANGGALIH.mp3' },
+  { id: 'lagu22', nama: 'Damar (Potongan)', src: 'https://ayarfian-dev.github.io/musik/Damar%20potongan.mp3' }
+];
+var KATA = {
+  islam: {
+    nama: 'Islam',
+    judul: 'Bismillahirrahmanirrahim',
+    salam: 'Assalamualaikum Warahmatullahi Wabarakatuh',
+    intro: 'Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami.',
+    kutipan: 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.',
+    sumber: 'QS. Ar-Rum: 21',
+    kado: 'Doa restu Anda adalah hadiah terbaik bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui rekening berikut.',
+    tutup1: 'Merupakan kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami.',
+    tutup2: 'Atas kehadiran dan doa restunya, kami ucapkan terima kasih.',
+    tutup3: 'Wassalamualaikum Warahmatullahi Wabarakatuh.',
+    acara1: 'Akad Nikah',
+    acara2: 'Resepsi Pernikahan',
+    kisah: 'Dengan restu keluarga, kami memulai lembaran baru sebagai pasangan halal.',
+    pesan: 'Assalamualaikum Wr. Wb.\n\nKepada Yth.\n{tamu}\n\nDengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami:\n\n{pria} & {wanita}\n\nBuka undangan digital kami di sini:\n{link}\n\nMerupakan kehormatan dan kebahagiaan bagi kami apabila berkenan hadir serta memberikan doa restu.\n\nTerima kasih.\nWassalamualaikum Wr. Wb.'
+  },
+  kristen: {
+    nama: 'Kristen',
+    judul: 'Dengan Kasih Karunia Tuhan',
+    salam: 'Salam sejahtera dalam kasih Tuhan Yesus Kristus',
+    intro: 'Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa serta restu pada hari pemberkatan pernikahan kami.',
+    kutipan: 'Kasih itu sabar; kasih itu murah hati; ia tidak cemburu. Ia tidak memegahkan diri dan tidak sombong. Segala sesuatu ia tutup, segala sesuatu ia percaya, segala sesuatu ia harapkan, segala sesuatu ia sabarkan.',
+    sumber: '1 Korintus 13:4, 7',
+    kado: 'Kehadiran dan doa Anda adalah berkat terindah bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui rekening berikut.',
+    tutup1: 'Merupakan sukacita dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa serta restu kepada kami.',
+    tutup2: 'Atas kehadiran dan doa restunya, kami ucapkan terima kasih.',
+    tutup3: 'Tuhan Yesus memberkati kita semua.',
+    acara1: 'Pemberkatan Pernikahan',
+    acara2: 'Resepsi Pernikahan',
+    kisah: 'Dengan restu keluarga dan berkat Tuhan, kami memulai lembaran baru sebagai suami istri.',
+    pesan: 'Salam sejahtera dalam kasih Tuhan Yesus Kristus,\n\nKepada Yth.\n{tamu}\n\nDengan sukacita dan syukur kepada Tuhan, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir pada pemberkatan pernikahan kami:\n\n{pria} & {wanita}\n\nBuka undangan digital kami di sini:\n{link}\n\nMerupakan sukacita dan kehormatan bagi kami apabila berkenan hadir serta memberikan doa dan restu.\n\nTerima kasih.\nTuhan Yesus memberkati.'
+  },
+  umum: {
+    nama: 'Umum',
+    judul: 'Dengan Penuh Cinta',
+    salam: 'Salam hangat',
+    intro: 'Dengan penuh kebahagiaan, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan merayakan hari pernikahan kami.',
+    kutipan: 'Cinta bukan sekadar saling memandang satu sama lain, melainkan memandang bersama ke arah yang sama.',
+    sumber: 'Antoine de Saint-Exupéry',
+    kado: 'Kehadiran Anda adalah hadiah terbaik bagi kami. Namun jika ingin memberikan tanda kasih, dapat melalui rekening berikut.',
+    tutup1: 'Merupakan kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan merayakan hari istimewa ini bersama kami.',
+    tutup2: 'Atas kehadiran dan doanya, kami ucapkan terima kasih.',
+    tutup3: 'Salam hangat dari kami.',
+    acara1: 'Upacara Pernikahan',
+    acara2: 'Resepsi Pernikahan',
+    kisah: 'Dengan restu keluarga, kami memulai lembaran baru sebagai pasangan suami istri.',
+    pesan: 'Salam hangat,\n\nKepada Yth.\n{tamu}\n\nDengan penuh kebahagiaan, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami:\n\n{pria} & {wanita}\n\nBuka undangan digital kami di sini:\n{link}\n\nMerupakan kehormatan dan kebahagiaan bagi kami apabila berkenan hadir serta memberikan doa dan restu.\n\nTerima kasih.\nSalam hangat.'
+  }
+};
+(function(){
+var Q=new URLSearchParams(location.search),b=document.body,S=document.querySelectorAll('section');
+var ag=Q.get('agama')||b.getAttribute('data-agama')||'islam';if(!KATA[ag])ag='islam';
+var lg=Q.get('musik')||b.getAttribute('data-musik')||LAGU[0].id;
+function cari(id){return LAGU.filter(function(l){return l.id===id})[0]||LAGU[0]}
+function baris(s,n){var p=s.querySelectorAll('p');while(p.length<n){s.appendChild(document.createElement('p'));p=s.querySelectorAll('p')}return p}
+function kataKata(){var k=KATA[ag],a=baris(S[1],2);a[0].textContent='\u201C'+k.kutipan+'\u201D';a[1].textContent=k.sumber;
+var j=S[1].querySelector('.salam');if(!j){j=document.createElement('h2');j.className='salam';j.style.fontSize='22px';S[1].insertBefore(j,a[0])}j.textContent=k.salam;
+S[5].querySelectorAll('h2')[0].textContent=k.acara1;S[5].querySelectorAll('h2')[1].textContent=k.acara2;
+S[6].querySelector('p').textContent=k.kado;var t=baris(S[7],3);t[0].textContent=k.tutup1;t[1].textContent=k.tutup2;t[2].textContent=k.tutup3}
+kataKata();
+var au=new Audio(cari(lg).src),mau=true;au.loop=true;
+var bar=document.createElement('div');bar.style.cssText='position:fixed;top:8px;right:8px;z-index:30;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end';
+var t=document.createElement('button');t.type='button';t.style.cssText='margin:0;padding:8px 12px';
+function label(){t.textContent=au.paused?'\u266B Putar':'\u275A\u275A Jeda'}au.onplay=au.onpause=label;label();
+function main(){au.play().catch(function(){})}
+t.onclick=function(){mau=au.paused;if(mau)main();else au.pause()};bar.appendChild(t);
+function pilih(isi,val,fn){var s=document.createElement('select');s.style.cssText='max-width:150px;padding:6px;border-radius:20px';isi.forEach(function(o){s.add(new Option(o[1],o[0]))});s.value=val;s.onchange=function(){fn(s.value)};bar.appendChild(s)}
+pilih(LAGU.map(function(l){return[l.id,l.nama]}),cari(lg).id,function(v){lg=v;au.src=cari(v).src;mau=true;main()});
+if(Q.has('edit'))pilih(Object.keys(KATA).map(function(k){return[k,KATA[k].nama]}),ag,function(v){ag=v;kataKata()});
+b.appendChild(bar);main();
+function pertama(e){if(bar.contains(e.target))return;if(mau)main();document.removeEventListener('click',pertama)}
+document.addEventListener('click',pertama);
+window.PILIHAN=function(){return{agama:ag,musik:lg}};
+})();
 var n=new URLSearchParams(location.search).get('kpd');if(n)document.getElementById('tamu').textContent=n;
 for(var i=0;i<18;i++){var k=document.createElement('i');k.className='k';k.style.left=Math.random()*100+'%';k.style.animationDuration=7+Math.random()*9+'s';k.style.animationDelay=-Math.random()*12+'s';document.body.appendChild(k)}
 var KUPU="kupu.png";
@@ -115,6 +214,7 @@ if(EDIT){var isian=[].slice.call(document.querySelectorAll('.wajah')),data={};
 isian.forEach(function(img,k){var inp=img.closest('label').querySelector('input');
 inp.onchange=function(){var f=inp.files[0];if(!f)return;var g=new Image();g.onload=function(){var s=Math.min(1,1200/Math.max(g.width,g.height)),c=document.createElement('canvas');c.width=g.width*s;c.height=g.height*s;c.getContext('2d').drawImage(g,0,0,c.width,c.height);data[k]=c.toDataURL('image/jpeg',.82);img.src=data[k];img.hidden=false;URL.revokeObjectURL(g.src)};g.src=URL.createObjectURL(f)}});
 function simpan(){var d=new DOMParser().parseFromString(ASLI,'text/html'),w=d.querySelectorAll('.wajah');for(var k in data){w[k].setAttribute('src',data[k]);w[k].removeAttribute('hidden')}
+var P=PILIHAN();d.body.setAttribute('data-agama',P.agama);d.body.setAttribute('data-musik',P.musik);
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+d.documentElement.outerHTML],{type:'text/html'}));a.download='air-terjun.html';a.click()}
 var bar=document.createElement('div');bar.id='alat';
 [['Sebelumnya',function(){tampil((i+S.length-1)%S.length)}],['Simpan',simpan],['Berikutnya',function(){tampil((i+1)%S.length)}]].forEach(function(x){var b=document.createElement('button');b.textContent=x[0];b.onclick=x[1];bar.appendChild(b)});document.body.appendChild(bar)}
