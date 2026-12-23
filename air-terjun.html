@@ -1,0 +1,122 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Undangan Rara &amp; Bima</title>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Berkshire+Swash&family=Birthstone&family=Cormorant+Garamond:ital@1&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#1F3326;color:#F6EEDC;font:300 15px/1.7 Poppins,sans-serif;text-align:center}
+.bg{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);z-index:-2}
+.bg img{width:100%;height:100%;object-fit:cover}.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(#0d1a1266,#0d1a1233 45%,#1F3326e6)}
+main{max-width:480px;margin:auto}section{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 24px;text-shadow:0 1px 8px #000c}
+h1,h2{font:400 58px/1.15 Allura,cursive;color:#D9B46C}h2{font-size:44px}
+.kartu{background:#1F3326cc;border:1px solid #D9B46C;border-radius:160px 160px 12px 12px;padding:56px 22px 30px;width:100%;margin:12px 0}
+.ayat{font:italic 21px/1.6 "Cormorant Garamond",serif}
+button,a.btn{font:500 14px Poppins,sans-serif;background:#D9B46C;color:#1F3326;border:0;border-radius:30px;padding:12px 28px;margin-top:22px;text-decoration:none;text-shadow:none;cursor:pointer}
+.kunci{overflow:hidden}.kunci section:not(#sampul){display:none}
+.k{position:fixed;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#ffe3a0;box-shadow:0 0 9px 3px #D9B46C;animation:naik linear infinite;pointer-events:none}
+@keyframes naik{to{transform:translate(30px,-105vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){.k{display:none}}
+.kupu{position:fixed;left:0;top:0;pointer-events:none;z-index:5;opacity:0}
+.kupu img{display:block;width:100%;animation:kepak .28s ease-in-out infinite alternate}
+@keyframes kepak{to{transform:scaleX(.45)}}
+@media(prefers-reduced-motion:reduce){.kupu{display:none}}
+body{overflow:hidden}
+section{position:fixed;left:0;right:0;top:0;margin:auto;max-width:480px;min-height:0;height:auto;bottom:0;opacity:0;visibility:hidden;transform:scale(.94);transition:opacity 1.2s,transform 1.6s,visibility 1.2s}
+section.aktif{opacity:1;visibility:visible;transform:none}
+.kartu{padding:36px 18px 22px;margin:8px 0}
+.std{font:400 72px/1 "Berkshire Swash",cursive;transform:rotate(-6deg)}.std span{font-size:104px}
+.tgl{font-size:24px;letter-spacing:2px;margin:10px 0}.nama{font:400 56px/.95 Birthstone,cursive;margin-bottom:22px}
+.aktif .tulis{animation:tulis 1.8s ease-out both}.aktif .tgl{animation-delay:1.3s}.aktif .nama{animation-delay:2s}
+@keyframes tulis{from{clip-path:inset(-30% 110% -30% -10%);opacity:0}to{clip-path:inset(-30% -10% -30% -10%);opacity:1}}
+section{transform:scale(.5);transition:opacity 1.1s,transform 1.4s cubic-bezier(.6,0,.3,1),visibility 1.4s}
+section.lewat{transform:scale(3.2)}section.aktif{transform:none}
+.bg{overflow:hidden}.bg img{animation:dekat 14s ease-in-out infinite alternate;transform-origin:50% 40%}
+@keyframes dekat{to{transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){section,section.lewat{transform:none}.bg img,.aktif .tulis{animation:none}}
+.bg img{animation:none;transform-origin:45% 38%;transition:transform 2.6s cubic-bezier(.45,0,.2,1)}
+section{transform-origin:50% 62%;transform:scale(.12);transition:transform 2s cubic-bezier(.2,.6,.2,1) .4s,opacity 1s .4s,visibility 0s 2.4s}
+section.berikut{visibility:visible;opacity:.7}
+section.aktif{transform:none;opacity:1;visibility:visible;transition:transform 2s cubic-bezier(.2,.6,.2,1) .4s,opacity .8s .4s}
+section.lewat{transform:scale(6);opacity:0;visibility:hidden;transition:transform 1.8s cubic-bezier(.6,0,.9,.5),opacity .6s 1.1s,visibility 0s 1.8s}
+@media(prefers-reduced-motion:reduce){section,section.aktif,section.lewat{transform:none;transition:opacity 1s,visibility 1s}section.berikut{opacity:0}.bg img{transition:none}}
+.phn{position:absolute;bottom:-3%;height:70%;will-change:transform,opacity}
+.phn.kr{right:19%;transform-origin:100% 55%}.phn.kn{left:21%;transform-origin:0 55%}
+.bg .phn{width:auto;height:68%;object-fit:contain;animation:none;transition:none}
+section{background:radial-gradient(closest-side,#0d1a12b3,#0d1a1200)}
+body{touch-action:none}
+section.berikut{opacity:0;visibility:hidden}
+section.lewat{transform:scale(4);transition:transform 1.2s cubic-bezier(.6,0,.9,.5),opacity .6s .3s,visibility 0s 1s}
+section.aktif{transition:transform 1.4s cubic-bezier(.2,.6,.2,1) 1s,opacity .8s 1s}
+.pola{position:relative;display:block;width:min(72vw,300px,40vh);aspect-ratio:732/876;margin-bottom:18px;transform:rotate(-3deg);box-shadow:0 12px 30px #0009;cursor:pointer}
+.pola .bingkai{width:100%;height:100%}.pola .wajah{position:absolute;left:6.6%;top:5.9%;width:86.9%;height:73.4%;object-fit:cover}
+.pola .wajah[hidden]{display:none}
+.kartu.rek{border-radius:14px;padding:18px}.rek .no{font-size:26px;letter-spacing:2px;color:#D9B46C;user-select:all}.rek button{margin-top:10px}
+a.btn{display:inline-block}
+.kartu .peta{margin-top:14px;padding:10px 22px}
+.tali{width:100%;display:flex;justify-content:center;gap:28px;border-top:3px solid #8a6a45;margin-top:26px}
+.foto{position:relative;display:block;background:#e4e6e0;padding:8px 8px 30px;margin-top:8px;box-shadow:0 10px 22px #0009;transform:rotate(-2deg)}
+.foto+.foto{transform:rotate(2deg)}
+.foto:before{content:"";position:absolute;left:50%;top:-24px;width:13px;height:40px;margin-left:-6px;background:linear-gradient(90deg,#8a4b32,#b9784f,#8a4b32);border-radius:3px}
+.isi{position:relative;display:block;background:#24333a;overflow:hidden}.isi em{position:absolute;inset:0;display:grid;place-items:center;color:#e4e6e0;text-shadow:none}
+.isi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.isi img[hidden]{display:none}
+.kecil{width:min(36vw,150px,20vh)}.kecil .isi{aspect-ratio:3/4}.lebar{width:min(74vw,320px,42vh)}.lebar .isi{aspect-ratio:4/3}
+#alat{position:fixed;bottom:10px;left:0;right:0;z-index:20;display:flex;gap:8px;justify-content:center}#alat button{margin:0;padding:10px 16px}
+</style></head><body><div class="bg"><picture><source media="(min-width:1px)" srcset="pemandangan.jpg"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></picture></div><main>
+<section id="sampul"><div class="std tulis">Save the<br><span>Date</span></div><p class="tgl tulis">25 . 01 . 2027</p><div class="nama tulis">Rara<br>&amp; Bima</div><p>Kepada Yth. <b id="tamu">Tamu Undangan</b></p></section>
+<section><p class="ayat">&ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.&rdquo;</p><p>QS. Ar-Rum: 21</p></section>
+<section><label class="pola"><img class="bingkai" alt=""><img class="wajah" src="foto-wanita.jpg" alt="" onerror="this.hidden=true"><input type="file" accept="image/*" hidden></label><h2>Rara Anindya</h2><p>Putri dari<br>Bapak Ahmad &amp; Ibu Siti</p></section>
+<section><label class="pola"><img class="bingkai" alt=""><img class="wajah" src="foto-pria.jpg" alt="" onerror="this.hidden=true"><input type="file" accept="image/*" hidden></label><h2>Bima Pratama</h2><p>Putra dari<br>Bapak Hadi &amp; Ibu Dewi</p></section>
+<section><h2>Galeri Kami</h2><div class="tali"><label class="foto kecil"><span class="isi"><em>Foto 1</em><img class="wajah" src="galeri-1.jpg" alt="" onerror="this.hidden=true"></span><input type="file" accept="image/*" hidden></label><label class="foto kecil"><span class="isi"><em>Foto 2</em><img class="wajah" src="galeri-2.jpg" alt="" onerror="this.hidden=true"></span><input type="file" accept="image/*" hidden></label></div><div class="tali"><label class="foto lebar"><span class="isi"><em>Foto 3</em><img class="wajah" src="galeri-3.jpg" alt="" onerror="this.hidden=true"></span><input type="file" accept="image/*" hidden></label></div></section>
+<section><div class="kartu"><h2>Akad Nikah</h2><p>Senin, 25 Januari 2027<br>Pukul 08.00 WIB<br>Nama gedung dan alamat</p><a class="btn peta" data-peta="Akad Nikah" href="#" target="_blank" rel="noopener">Buka Google Maps</a></div><div class="kartu"><h2>Resepsi</h2><p>Senin, 25 Januari 2027<br>Pukul 10.00 WIB<br>Nama gedung dan alamat</p><a class="btn peta" data-peta="Resepsi" href="#" target="_blank" rel="noopener">Buka Google Maps</a></div></section>
+<section><h2>Kado Digital</h2><p>Doa restu Anda adalah hadiah terindah. Jika ingin memberi kado, dapat dikirim melalui:</p><div class="kartu rek"><p><b>Nama Bank</b></p><p class="no">0000000000</p><p>a.n. Rara Anindya</p><button type="button" class="salin" data-no="0000000000">Salin nomor</button></div><div class="kartu rek"><p><b>Nama Bank</b></p><p class="no">0000000000</p><p>a.n. Bima Pratama</p><button type="button" class="salin" data-no="0000000000">Salin nomor</button></div></section>
+<section><p>Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p><h2>Rara &amp; Bima</h2></section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+var ASLI=document.documentElement.outerHTML,EDIT=new URLSearchParams(location.search).has('edit');
+var n=new URLSearchParams(location.search).get('kpd');if(n)document.getElementById('tamu').textContent=n;
+for(var i=0;i<18;i++){var k=document.createElement('i');k.className='k';k.style.left=Math.random()*100+'%';k.style.animationDuration=7+Math.random()*9+'s';k.style.animationDelay=-Math.random()*12+'s';document.body.appendChild(k)}
+var KUPU="kupu.png";
+function terbang(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var W=innerWidth,H=innerHeight,w=Math.min(W,480),x0=(W-w)/2;
+for(var i=0;i<8;i++){var s=30+Math.random()*40,e=document.createElement('div'),g=new Image();g.src=KUPU;g.alt='';e.className='kupu';e.style.width=s+'px';e.appendChild(g);document.body.appendChild(e);
+var f=[],a=x0+Math.random()*w*.4,b=H*(.65+Math.random()*.3);
+for(var j=0;j<=4;j++){var x=a+(w*.55)*j/4+(j%2?18:-18),y=b-(b-H*.08)*j/4;x=Math.max(x0+8,Math.min(x,x0+w-s-8));f.push({transform:'translate('+x+'px,'+y+'px) rotate('+(j%2?14:-6)+'deg)',opacity:j==0||j==4?0:1})}
+e.animate(f,{duration:4200+Math.random()*1500,delay:i*220,easing:'ease-in-out',fill:'both'}).onfinish=function(){this.effect.target.remove()}}}
+terbang();
+var B=document.querySelector('.bg'),G=B.querySelector('img'),foto=B.querySelector('source').srcset;
+var POHON="pohon.webp";
+var kamera=function(){};
+(function(){if(!window.THREE)return;var R;try{R=new THREE.WebGLRenderer({antialias:true})}catch(e){return}
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(92,1,.1,60),L=new THREE.TextureLoader();
+R.setPixelRatio(Math.min(devicePixelRatio,2));var c=R.domElement;c.style.cssText='position:absolute;inset:0;width:100%;height:100%';B.appendChild(c);
+function ukur(){R.setSize(B.clientWidth,B.clientHeight,false);cam.aspect=B.clientWidth/B.clientHeight;cam.updateProjectionMatrix()}ukur();addEventListener('resize',ukur);
+var bg=L.load(foto);bg.minFilter=THREE.LinearFilter;bg.generateMipmaps=false;
+var bola=new THREE.SphereGeometry(20,96,64);bola.scale(-1,1,1);var dunia=new THREE.Mesh(bola,new THREE.MeshBasicMaterial({map:bg}));dunia.rotation.y=Math.PI*2*.53+Math.PI/2;sc.add(dunia);
+var pohon,N=4,STEP=Math.PI/2;
+L.load(POHON,function(t){t.minFilter=THREE.LinearFilter;var w=3.2*t.image.width/t.image.height,g=new THREE.PlaneGeometry(w,3.2),m=new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.35,side:THREE.DoubleSide});
+for(var k=1;k<2;k++)[-1].forEach(function(s){var a=k*STEP,o=new THREE.Mesh(g,m),x=s*.65;o.position.set(-Math.sin(a)*2.2+Math.cos(a)*x,-.25,-Math.cos(a)*2.2-Math.sin(a)*x);o.rotation.y=a;o.scale.x=-s;sc.add(o);pohon=o})});
+var reda=matchMedia('(prefers-reduced-motion:reduce)').matches,dari=0,ke=0,jarak=0,awal=0,mulai=-1e9,geser=0,px=null;
+kamera=function(n){var now=performance.now();dari=ke;if(n!=halaman)ke+=STEP;awal=jarak;mulai=n||ke!=dari?now:-1e9;geser=0;halaman=n};var halaman=0;
+addEventListener('pointerdown',function(e){px=e.clientX});addEventListener('pointerup',function(){px=null});addEventListener('pointercancel',function(){px=null});
+addEventListener('pointermove',function(e){if(px!==null){geser+=(e.clientX-px)*.006;px=e.clientX}});
+function halus(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+(function gambar(now){requestAnimationFrame(gambar);var t=(now-mulai)/1000,putar=halus(t/3.2),maju=halus((t-1.2)/3.6),tuju=halaman==1?2.8:halaman?.5:0;if(pohon)pohon.visible=halaman==1;
+var yaw=reda?ke:dari+(ke-dari)*putar;jarak=reda?0:(t<1.5?awal*(1-halus(t/1.5)):tuju*maju);
+var y=yaw+geser+(reda?0:Math.sin(now/2600)*.05);cam.position.set(-Math.sin(yaw)*jarak,0,-Math.cos(yaw)*jarak);cam.rotation.set(0,y,0);R.render(sc,cam)})(performance.now());
+})();
+var S=document.querySelectorAll('section'),D=[7000,9000,8000,8000,9000,9000,10000,7000],i=0,t;
+function tampil(n){setTimeout(function(){if(EDIT)clearTimeout(t)});i=n;S.forEach(function(s,j){s.classList.toggle('aktif',j==n);s.classList.toggle('lewat',j<n)});kamera(n);var s=S[n];if(n==0){S.forEach(function(x){x.style.transition="none";x.className=""});void document.body.offsetWidth;S.forEach(function(x){x.style.transition=""});s.classList.add("aktif")}S.forEach(function(x,j){x.classList.toggle("berikut",j==n+1)});s.style.zoom=1;s.style.zoom=Math.min(1,innerHeight/s.scrollHeight);clearTimeout(t);if(n<S.length-1)t=setTimeout(function(){tampil(n+1);if(n+1==2)terbang()},D[n]);else t=setTimeout(function(){tampil(0);terbang()},D[n])}
+tampil(0);
+document.querySelectorAll('.bingkai').forEach(function(b){b.src="bingkai.jpg"});
+document.querySelectorAll('.salin').forEach(function(b){b.onclick=function(){clearTimeout(t);
+function selesai(x){b.textContent=x;t=setTimeout(function(){b.textContent='Salin nomor';tampil((i+1)%S.length)},6000)}
+if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.no).then(function(){selesai('Tersalin')},function(){selesai('Tekan lama nomornya')});else selesai('Tekan lama nomornya')}});
+// GANTI dengan tautan Google Maps lokasi asli
+var PETA={'Akad Nikah':'https://www.google.com/maps','Resepsi':'https://www.google.com/maps'};
+document.querySelectorAll('.peta').forEach(function(a){a.href=PETA[a.dataset.peta];a.addEventListener('click',function(){clearTimeout(t);t=setTimeout(function(){tampil((i+1)%S.length)},6000)})});
+// Mode edit klien: buka alamat undangan dengan ?edit=1
+if(EDIT){var isian=[].slice.call(document.querySelectorAll('.wajah')),data={};
+isian.forEach(function(img,k){var inp=img.closest('label').querySelector('input');
+inp.onchange=function(){var f=inp.files[0];if(!f)return;var g=new Image();g.onload=function(){var s=Math.min(1,1200/Math.max(g.width,g.height)),c=document.createElement('canvas');c.width=g.width*s;c.height=g.height*s;c.getContext('2d').drawImage(g,0,0,c.width,c.height);data[k]=c.toDataURL('image/jpeg',.82);img.src=data[k];img.hidden=false;URL.revokeObjectURL(g.src)};g.src=URL.createObjectURL(f)}});
+function simpan(){var d=new DOMParser().parseFromString(ASLI,'text/html'),w=d.querySelectorAll('.wajah');for(var k in data){w[k].setAttribute('src',data[k]);w[k].removeAttribute('hidden')}
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+d.documentElement.outerHTML],{type:'text/html'}));a.download='air-terjun.html';a.click()}
+var bar=document.createElement('div');bar.id='alat';
+[['Sebelumnya',function(){tampil((i+S.length-1)%S.length)}],['Simpan',simpan],['Berikutnya',function(){tampil((i+1)%S.length)}]].forEach(function(x){var b=document.createElement('button');b.textContent=x[0];b.onclick=x[1];bar.appendChild(b)});document.body.appendChild(bar)}
+else document.querySelectorAll('input[type=file]').forEach(function(x){x.disabled=true});
+</script></body></html>
